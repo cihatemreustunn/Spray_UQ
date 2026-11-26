@@ -1,0 +1,36 @@
+# Core deps for both stages. torch is deliberately not pinned here --
+# install the build matching your CUDA version from https://pytorch.org/get-started
+#
+# Lower bounds only, not exact pins: this is a research codebase run across
+# Windows workstations and HPC clusters, and exact pins fight a cluster's
+# module system. Run `pip freeze > requirements.lock.txt` from a known-good
+# environment when you need byte-exact reproduction.
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+Pillow>=10.0
+
+scikit-image>=0.21    # geometry-detection scripts' Otsu threshold cross-check
+scikit-learn>=1.3     # HistGradientBoostingRegressor nonlinearity check in
+                      # 05b_model.py / 05e_ja_model.py
+CoolProp>=6.4,<8      # ammonia thermophysical properties for the Ja/Oh/We
+                      # nondimensionalisation (05a*_nondimensional*.py);
+                      # <8 because v8 changed the ammonia correlations,
+                      # shifting Ja/Oh from the values used in training
+openpyxl>=3.1         # writes the summary workbook in 07_build_excel.py
+cairosvg>=2.7         # rasterises the architecture figure (15_architecture_diagram.py)
+
+# optional, degrades gracefully if absent (see sprayvae/tracking.py)
+mlflow>=2.9
+
+numpyro>=0.15         # joint hierarchical Bayesian width/fluctuation model,
+                      # Models/widthcorrelation/09_probabilistic_model.py
+jax>=0.4.30           # numpyro's backend, imported directly by the script
+                      # above too (CPU-only build, no GPU needed). Floor
+                      # kept low deliberately: jax>=0.7.0 dropped Python
+                      # 3.10 support entirely, which broke `pip install`
+                      # on CI (python-version 3.10 in ci.yml) outright --
+                      # numpyro pulls whatever jax version it actually
+                      # needs as a transitive dep regardless of this floor.

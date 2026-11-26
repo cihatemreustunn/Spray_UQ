@@ -1,0 +1,55 @@
+# Code-only repository: raw data, derived outputs, figures, documents and
+# local tooling stay out. Re-include deliberately, never by accident.
+
+# --- Python / tooling ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Data and derived outputs ---
+Batch */
+frames*/
+output/
+out/
+experiments/
+mlruns*/
+mlartifacts/
+*.db
+*.csv
+*.xlsx
+*.npy
+*.npz
+*.tif
+*.tiff
+
+# --- Figures and documents ---
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.emf
+*.docx
+*.pptx
+*.tex
+*.bib
+*.zip
+
+# --- Checkpoints: only the bundled production model is published ---
+Models/cvae/checkpoints/*
+!Models/cvae/checkpoints/cvae_final3_prod/
+Models/cvae/checkpoints/cvae_final3_prod/*
+!Models/cvae/checkpoints/cvae_final3_prod/last.pt
+
+# --- Local assistant / editor files ---
+CLAUDE.md
+.claude/
+.vscode/
+.idea/

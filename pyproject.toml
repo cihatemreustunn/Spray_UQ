@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sprayvae"
+version = "0.1.0"
+description = "Conditional VAE for ammonia flashing spray image generation"
+readme = "README.md"
+requires-python = ">=3.10"
+# Deliberately leaner than requirements.txt: that file covers the whole
+# research pipeline (Stage 1 width-correlation scripts, training,
+# diagnostics -- scikit-learn, openpyxl, cairosvg, mlflow, pandas, ...). A
+# user running `pip install sprayvae` for inference only needs what
+# sprayvae.inference and the CLI actually import: numpy always, scipy and
+# CoolProp as graceful-degrade optionals sprayvae.width/conditions already
+# handle being absent, matplotlib for rendering a prediction as an image.
+#
+# torch is deliberately NOT listed here either, for the same reason
+# requirements.txt omits it -- install the build matching your CUDA (or the
+# CPU-only build) from https://pytorch.org/get-started.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    # <8: CoolProp 8 changed the ammonia property correlations, which shifts
+    # (T, Pamb) -> (Ja, Oh) away from the values the model was trained on.
+    "CoolProp>=6.4,<8",
+]
+
+[project.optional-dependencies]
+# `pip install sprayvae[web]` -- only needed for `python -m sprayvae serve`.
+# Kept out of the base install so a CLI/library-only colleague does not pull
+# in a web framework, mirroring the mlflow-is-optional pattern in
+# requirements.txt.
+web = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+sprayvae = "sprayvae.__main__:main"
+
+[tool.setuptools]
+packages = ["sprayvae"]

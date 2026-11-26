@@ -1,0 +1,10 @@
+# Scoped to actual-bug detection (undefined names, unused imports/variables,
+# syntax errors -- pyflakes' rule set, "F", plus "E9") rather than
+# style/formatting. This is a research codebase with many working scripts
+# that predate CI; enforcing a style preset across all of them isn't worth
+# the churn or the risk of touching numerics-adjacent code for cosmetic
+# reasons. New code should still be clean under this set -- it catches real
+# mistakes (an unused import that should have been used, a variable typo'd
+# into a new name, dead code) without being a formatter.
+[lint]
+select = ["E9", "F"]

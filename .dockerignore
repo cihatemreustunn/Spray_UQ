@@ -1,0 +1,22 @@
+# Docker sends the whole build context to the daemon BEFORE any COPY runs --
+# .gitignore has no effect on this. Without this file, `docker build` would
+# tar up the multi-GB Batch */ raw captures, every other (larger,
+# experiment-only) checkpoint, frames_z15mm/, experiments/, out/, and
+# articles/, none of which the inference-only image needs.
+#
+# Docker's negation rules differ from git's: every path is matched against
+# all patterns in order and the LAST match wins, so a nested re-include
+# under an excluded top-level "**" does take effect (unlike .gitignore,
+# which never descends into a directory excluded by a bare trailing-slash
+# pattern -- see the comment there).
+**
+!pyproject.toml
+!README.md
+!Dockerfile
+!sprayvae/**
+!Models/cvae/checkpoints/cvae_final3_prod/**
+
+# re-exclude bytecode/caches that would otherwise slip back in under the
+# sprayvae/** and checkpoints/** re-includes above
+**/__pycache__/**
+**/*.pyc

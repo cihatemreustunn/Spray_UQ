@@ -1,0 +1,33 @@
+# Normalise line endings.
+#
+# Why this file exists: the whole working tree once showed as modified with
+# zero content change -- every text file had been rewritten CRLF on Windows
+# while the index held LF, producing a 949-file phantom diff that would have
+# buried every real change. `* text=auto` tells git to store text as LF in
+# the repo and check it out natively, so that can't recur.
+
+* text=auto
+
+# Explicit for the file types in this repo, so detection never has to guess.
+*.py    text diff=python
+*.md    text
+*.txt   text
+*.csv   text
+*.yml   text
+*.yaml  text
+*.toml  text
+*.json  text
+*.slurm text eol=lf
+*.sh    text eol=lf
+
+# Binary -- never touch these.
+*.png   binary
+*.tif   binary
+*.npy   binary
+*.npz   binary
+*.pt    binary
+*.pth   binary
+*.pdf   binary
+*.docx  binary
+*.xlsx  binary
+*.db    binary

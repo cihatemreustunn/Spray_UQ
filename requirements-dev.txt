@@ -1,0 +1,21 @@
+# Dev/CI-only deps, on top of requirements.txt. Not needed to run the
+# pipeline itself -- only to run tests and lint.
+pytest
+ruff
+
+# CPU build is enough for the unit tests in tests/test_ssim_loss.py (small
+# tensors, no training); install the CUDA build separately for actual
+# training (see requirements.txt).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
+# for tests/test_packaging.py -- stdlib on 3.11+, but CI runs 3.10
+tomli; python_version < "3.11"
+
+# the `web` extra's own deps (sprayvae[web], see pyproject.toml), so
+# tests/test_web.py exercises the real app instead of skipping; httpx is
+# needed only by FastAPI's TestClient, never by the app itself
+fastapi
+uvicorn
+python-multipart
+httpx
